@@ -1,0 +1,31 @@
+Step 0 — Make sure virtual environment exists
+
+From your project root (C:\ai-voice):
+
+----------------------
+python -m venv venv
+----------------------
+
+Activate it:
+----------------------
+venv\Scripts\activate
+----------------------
+
+You should see:
+----------------------
+(venv) C:\ai-voice>
+----------------------
+
+✅ This ensures all Python packages are installed in an isolated environment.
+
+Step 1 — Install dependencies
+
+Inside the activated venv:
+----------------------
+pip install TTS fastapi uvicorn ffmpeg-python pydub
+----------------------
+
+Optional: save to requirements.txt:
+----------------------
+pip freeze > requirements.txt
+----------------------
