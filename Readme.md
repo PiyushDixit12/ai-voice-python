@@ -109,3 +109,9 @@ This will download:
 - PyTorch (~200 MB)
 
 - XTTS model (~2.8 GB on first run)
+
+## 6️⃣ Backend Server Run
+
+```
+uvicorn src.app_server:app --reload
+```

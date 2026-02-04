@@ -1,27 +1,12 @@
 from fastapi import FastAPI
-from pydantic import BaseModel
-import os
-from tts_engine import generate_voice
-from audio_utils import convert_to_mp3
+from src.controllers.voice_controller import router as voice_router
+from src.controllers.shayari_controller import router as shayari_router
 
-app = FastAPI()
+app = FastAPI(title="Piyush Voice AI API")
 
-VOICE_FILE = os.path.join("recordings", "myvoice.wav")
-OUTPUT_FOLDER = "output"
+app.include_router(voice_router,prefix="/voice")
+app.include_router(shayari_router,prefix="/shayari")
 
-class TTSRequest(BaseModel):
-    text: str
-    language: str = "hi"
-    format: str = "wav"  # wav or mp3
-
-@app.post("/generate-voice")
-def generate(request: TTSRequest):
-    output_file = os.path.join(OUTPUT_FOLDER, "output.wav")
-    generate_voice(request.text, VOICE_FILE, output_file, request.language)
-
-    if request.format.lower() == "mp3":
-        mp3_file = os.path.join(OUTPUT_FOLDER, "output.mp3")
-        convert_to_mp3(output_file, mp3_file)
-        return {"file": mp3_file}
-
-    return {"file": output_file}
+@app.get("/")
+def health():
+    return {"status": "Voice AI running"}
